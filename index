@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Household Power Monitor</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 300px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Household Power Consumption</h2>
+
+<div class="card">
+  <p><b>Voltage:</b> <span id="voltage"></span> V</p>
+  <p><b>Current:</b> <span id="current"></span> A</p>
+  <p><b>Power:</b> <span id="power"></span> W</p>
+  <p><b>Energy:</b> <span id="energy"></span> kWh</p>
+  <p><b>Cost:</b> WST <span id="cost"></span></p>
+</div>
+
+<script>
+async function loadData() {
+  const res = await fetch("http://localhost:8080/api/power");
+  const data = await res.json();
+
+  document.getElementById("voltage").innerText = data.voltage;
+  document.getElementById("current").innerText = data.current;
+  document.getElementById("power").innerText = data.power;
+  document.getElementById("energy").innerText = data.energy;
+  document.getElementById("cost").innerText = data.cost;
+}
+
+loadData();
+setInterval(loadData, 2000);
+</script>
+
+</body>
+</html>
