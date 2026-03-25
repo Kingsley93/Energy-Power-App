@@ -1,3 +1,3 @@
-# Energy-Power-App
-Development of an integrated system to minimize effect of power disruptions to users in SA
+# power-monitoring-system
+Household power consumption monitoring
 
