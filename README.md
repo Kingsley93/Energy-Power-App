@@ -1,3 +1,3 @@
-# power-monitoring-system
+# myhub
 Household power consumption monitoring
 
